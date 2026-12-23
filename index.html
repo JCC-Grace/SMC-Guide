@@ -91,6 +91,8 @@ tr:nth-child(even) td{background:rgba(255,255,255,.02);}
 /* 图表容器 */
 .chart-wrap{margin:16px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);}
 .chart-wrap svg{display:block;width:100%;height:auto;}
+.video-wrap{max-width:420px;margin:16px auto;}
+.video-wrap video{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#0a0c12;}
 .chart-label{font-size:11px;color:var(--muted);padding:8px 12px;font-family:var(--mono);border-top:1px solid var(--line);}
 .progress-bar{position:fixed;top:52px;left:0;right:0;height:2px;background:var(--line);z-index:98;}
 .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width .1s;}
@@ -316,9 +318,13 @@ footer{text-align:center;padding:32px 24px;border-top:1px solid var(--line);font
       <ul class="slist">
         <li><strong>看涨OB</strong>：下跌段最后一根阴线实体区域，之后价格反转向上</li>
         <li><strong>看跌OB</strong>：上涨段最后一根阳线实体区域，之后价格反转向下</li>
-        <li>OB被价格多次穿越后失效，不再使用</li>
+        <li>OB首次回踩最有效，触碰次数越多越弱；一旦K线实体收盘穿过整个OB，即失效，不再使用</li>
       </ul>
       <div class="tip gold">OB永远是反转前那根反向K线，不是每根下跌/上涨K线都是OB。</div>
+      <div class="chart-wrap video-wrap">
+        <video controls playsinline preload="none" poster="/videos/ob-invalidation.jpg" src="/videos/ob-invalidation.mp4" aria-label="OB 为什么会失效"></video>
+        <div class="chart-label">视频讲解：OB 为什么会失效（约1分钟）</div>
+      </div>
     </div>
 
     <div class="section">
@@ -363,11 +369,15 @@ footer{text-align:center;padding:32px 24px;border-top:1px solid var(--line);font
           <text x="510" y="76" text-anchor="middle" font-size="13" fill="#e8eaf6" font-weight="600">FVG 形成原理</text>
           <text x="395" y="102" font-size="11" fill="#8892b0">① K2大阳线机构快速推进</text>
           <text x="395" y="122" font-size="11" fill="#8892b0">② K1最高与K3最低之间</text>
-          <text x="395" y="138" font-size="11" fill="#8892b0">   留下未交易的空白</text>
+          <text x="395" y="138" font-size="11" fill="#8892b0">   没有重叠的一段</text>
           <text x="395" y="158" font-size="11" fill="#8892b0">③ 价格回补FVG后</text>
           <text x="395" y="174" font-size="11" fill="#22c55e">   继续原方向运行</text>
         </svg>
-        <div class="chart-label">三根K线之间的未交易空白区域 = FVG，价格回补后往往继续原方向</div>
+        <div class="chart-label">K1最高到K3最低之间没有重叠的区域 = FVG（价格走得太快，基本只有单边成交），回补后往往继续原方向</div>
+      </div>
+      <div class="chart-wrap video-wrap">
+        <video controls playsinline preload="none" poster="/videos/fvg.jpg" src="/videos/fvg.mp4" aria-label="FVG 是什么、怎么用"></video>
+        <div class="chart-label">视频讲解：FVG 是什么、怎么用（约1分钟）</div>
       </div>
     </div>
 
@@ -664,7 +674,7 @@ footer{text-align:center;padding:32px 24px;border-top:1px solid var(--line);font
       <div class="err-card"><div class="err-title">错误2 — 把每根阴线都当OB</div><div class="err-body">下跌10根K线全部标成OB，结果不知道在哪里进场。OB只有一个，是推动反转的最后那根。</div><div class="err-fix">▸ 只标推动反转的那根最后反向K线</div></div>
       <div class="err-card"><div class="err-title">错误3 — 没等CHoCH就抄底</div><div class="err-body">价格进入OB区域直接买，被止损出场后价格才真正反弹。进入OB不等于反转已确认。</div><div class="err-fix">▸ 等小周期结构反转信号再进场</div></div>
       <div class="err-card"><div class="err-title">错误4 — 溢价区追多</div><div class="err-body">大周期看多，在溢价区追进，稍微回调就被止损出场，然后价格才继续涨。</div><div class="err-fix">▸ 宁可错过一段，等折价区的机会</div></div>
-      <div class="err-card"><div class="err-title">错误5 — 用失效的OB</div><div class="err-body">OB被价格来回穿越三次还用，结果直接跌穿。OB就像弹簧，弹多了就没力了。</div><div class="err-fix">▸ OB被价格穿越超过一次后放弃</div></div>
+      <div class="err-card"><div class="err-title">错误5 — 用失效的OB</div><div class="err-body">OB已经被反复触碰三次还用，结果直接跌穿。OB就像弹簧，弹多了就没力了。</div><div class="err-fix">▸ 优先做首次回踩；收盘穿过整个OB后放弃</div></div>
       <div class="err-card"><div class="err-title">错误6 — 盈亏比不足还进场</div><div class="err-body">所有条件满足但盈亏比只有1:1.2，长期来看无法弥补亏损的几次。</div><div class="err-fix">▸ 盈亏比低于1:2直接跳过，不管信号多完美</div></div>
     </div>
   </div>
@@ -681,7 +691,7 @@ footer{text-align:center;padding:32px 24px;border-top:1px solid var(--line);font
         <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div><div class="check-q">这个OB是反转前最后一根反向K线？</div><div class="check-a">不是 → 不是有效OB</div></div></div>
         <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div><div class="check-q">价格进入OB后小周期有结构反转信号？</div><div class="check-a">没有 → 继续等</div></div></div>
         <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div><div class="check-q">入场点在折价区（做多）或溢价区（做空）？</div><div class="check-a">不在 → 等回调</div></div></div>
-        <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div><div class="check-q">这个OB没有被价格多次穿越过？</div><div class="check-a">穿越超过一次 → 放弃</div></div></div>
+        <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div><div class="check-q">这个OB还有效吗？</div><div class="check-a">已被收盘穿过 → 放弃；触碰多次 → 谨慎</div></div></div>
         <div class="check-item"><div class="check-box" onclick="toggleCheck(this)"></div><div><div class="check-q">盈亏比达到1:2或以上？</div><div class="check-a">低于1:2 → 跳过</div></div></div>
       </div>
       <div class="tip green" id="all-clear" style="display:none;margin-top:14px">✓ 六项全部确认，可以考虑入场</div>
