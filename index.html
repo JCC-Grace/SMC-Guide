@@ -213,21 +213,28 @@ footer{text-align:center;padding:32px 24px;border-top:1px solid var(--line);font
           <line x1="340" y1="10" x2="340" y2="290" stroke="#232840" stroke-width="1"/>
           <!-- CHoCH -->
           <text x="510" y="20" text-anchor="middle" font-size="12" fill="#f0c060" font-family="monospace">CHoCH — 趋势转变</text>
-          <!-- 上涨段 -->
-          <polyline points="360,250 395,205 430,222 470,172 505,190" fill="none" stroke="#22c55e" stroke-width="1.8"/>
-          <circle cx="395" cy="205" r="3" fill="#22c55e"/>
-          <circle cx="470" cy="172" r="3" fill="#22c55e"/>
-          <circle cx="430" cy="222" r="3" fill="none" stroke="#22c55e" stroke-width="1.5"/>
-          <text x="430" y="238" text-anchor="middle" font-size="10" fill="#22c55e" font-family="monospace">HL</text>
-          <!-- 下跌转变 -->
-          <polyline points="505,190 535,152 568,172 605,128 640,148" fill="none" stroke="#ef4444" stroke-width="1.8"/>
-          <!-- CHoCH线：跌破HL -->
-          <line x1="360" y1="222" x2="660" y2="222" stroke="#f0c060" stroke-width="1" stroke-dasharray="5 3"/>
-          <rect x="530" y="168" width="88" height="22" rx="4" fill="rgba(240,192,96,0.15)" stroke="#f0c060" stroke-width="0.8"/>
-          <text x="574" y="183" text-anchor="middle" font-size="11" fill="#f0c060" font-family="monospace">CHoCH</text>
-          <text x="574" y="210" text-anchor="middle" font-size="10" fill="#f0c060">跌破HL = 趋势转变</text>
+          <!-- 上涨段：HH + HL -->
+          <polyline points="355,262 385,205 410,228 445,150 475,180 510,95" fill="none" stroke="#22c55e" stroke-width="1.8"/>
+          <text x="385" y="196" text-anchor="middle" font-size="10" fill="#22c55e" font-family="monospace">HH</text>
+          <text x="410" y="243" text-anchor="middle" font-size="10" fill="#22c55e" font-family="monospace">HL</text>
+          <text x="445" y="141" text-anchor="middle" font-size="10" fill="#22c55e" font-family="monospace">HH</text>
+          <text x="510" y="86" text-anchor="middle" font-size="10" fill="#22c55e" font-family="monospace">HH</text>
+          <!-- 下跌段：跌破最近的HL，随后形成LL、LH -->
+          <polyline points="510,95 555,232 590,205 640,268" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+          <text x="555" y="247" text-anchor="middle" font-size="10" fill="#ef4444" font-family="monospace">LL</text>
+          <text x="592" y="199" text-anchor="middle" font-size="10" fill="#ef4444" font-family="monospace">LH</text>
+          <text x="640" y="283" text-anchor="middle" font-size="10" fill="#ef4444" font-family="monospace">LL</text>
+          <!-- CHoCH线：最近的HL -->
+          <line x1="475" y1="180" x2="665" y2="180" stroke="#f0c060" stroke-width="1" stroke-dasharray="5 3"/>
+          <circle cx="475" cy="180" r="3.5" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="475" y="197" text-anchor="middle" font-size="10" fill="#22c55e" font-family="monospace">最近HL</text>
+          <!-- 跌破点 -->
+          <circle cx="538" cy="180" r="5" fill="rgba(240,192,96,0.35)" stroke="#f0c060" stroke-width="1.5"/>
+          <rect x="566" y="134" width="88" height="22" rx="4" fill="rgba(240,192,96,0.15)" stroke="#f0c060" stroke-width="0.8"/>
+          <text x="610" y="149" text-anchor="middle" font-size="11" fill="#f0c060" font-family="monospace">CHoCH</text>
+          <text x="610" y="172" text-anchor="middle" font-size="10" fill="#f0c060">跌破HL = 趋势转变</text>
         </svg>
-        <div class="chart-label">左：每次突破前高 = BOS 趋势延续｜右：跌破前低 = CHoCH 趋势转变</div>
+        <div class="chart-label">左：每次突破前高 = BOS 趋势延续｜右：跌破最近的HL = CHoCH 趋势转变</div>
       </div>
       <div class="sec-body">
         <p><strong>BOS（结构突破）</strong>：突破顺势方向高低点，趋势延续。节奏没变，继续跳。</p>
